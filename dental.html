@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BrightSmile Dental Clinic — Modern Family Dentistry in Austin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%230284c7%22/></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+
+  <!-- 顶部营业信息条 -->
+  <div class="bg-slate-900 text-slate-200 text-xs py-2 px-5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>📍 420 Congress Ave, Austin, TX 78701 · Mon–Sat: 8:00 AM – 6:00 PM</span>
+      <span class="font-medium text-sky-400">Same-Day Emergency Care: (512) 555-0194</span>
+    </div>
+  </div>
+
+  <!-- 导航栏 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href=" " class="flex items-center gap-2 font-bold text-lg text-slate-900">
+        <span class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center text-sm font-bold">B</span>
+        <span>Bright<span class="text-sky-600">Smile</span></span>
+      </a >
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#services" class="hover:text-sky-600 transition">Services &amp; Pricing</a >
+        <a href="#reviews" class="hover:text-sky-600 transition">Patient Reviews</a >
+        <a href="#book" class="px-5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-semibold transition">
+          Book Appointment
+        </a >
+      </nav>
+
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700" aria-label="Toggle Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-100 bg-white px-5 py-4 space-y-3 text-sm font-medium">
+      <a href="#services" class="block text-slate-700">Services &amp; Pricing</a >
+      <a href="#reviews" class="block text-slate-700">Patient Reviews</a >
+      <a href="#book" class="block text-sky-600 font-semibold">Book Appointment →</a >
+    </div>
+  </header>
+
+  <!-- 首屏 Hero -->
+  <section class="bg-gradient-to-b from-sky-50/70 to-white py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-semibold mb-5">
+          ★ 4.9/5 Rating from 320+ Austin Families
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 leading-tight mb-5">
+          Gentle, Modern Dental Care Without the Stress.
+        </h1>
+        <p class="text-slate-600 text-base md:text-lg leading-relaxed mb-8">
+          Transparent pricing, painless digital X-rays, and flexible weekend hours. Most PPO dental insurance plans accepted.
+        </p >
+        <div class="flex flex-wrap gap-3">
+          <a href="#book" class="px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition">
+            Book $99 New Patient Special
+          </a >
+          <a href="#services" class="px-6 py-3.5 rounded-xl border border-slate-300 hover:border-slate-400 text-slate-700 font-semibold text-sm transition">
+            View Pricing
+          </a >
+        </div>
+      </div>
+
+      <!-- 诊所亮点卡片 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-lg shadow-sky-900/5 p-6 md:p-8">
+        <div class="flex items-center justify-between pb-5 mb-5 border-b border-slate-100">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-sky-600">Next Available Slots</p >
+            <h2 class="text-lg font-bold text-slate-900 mt-0.5">Dr. Sarah Lin, DDS</h2>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">Accepting New Patients</span>
+        </div>
+
+        <div class="space-y-3 mb-6">
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-sm">
+            <span class="font-medium text-slate-700">Routine Cleaning &amp; Exam</span>
+            <span class="font-bold text-slate-900">$99</span>
+          </div>
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-sm">
+            <span class="font-medium text-slate-700">In-Office Teeth Whitening</span>
+            <span class="font-bold text-slate-900">$249</span>
+          </div>
+          <div class="flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-sm">
+            <span class="font-medium text-slate-700">Emergency Toothache Exam</span>
+            <span class="font-bold text-slate-900">$79</span>
+          </div>
+        </div>
+
+        <a href="#book" class="block w-full text-center py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+          Reserve Your Time Online →
+        </a >
+      </div>
+    </div>
+  </section>
+
+  <!-- 信任数据条 -->
+  <section class="border-y border-slate-100 py-10 bg-slate-50/50">
+    <div class="max-w-6xl mx-auto px-5 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <p class="text-2xl md:text-3xl font-bold text-sky-600">15+</p >
+        <p class="text-xs text-slate-500 mt-1">Years of Clinical Experience</p >
+      </div>
+      <div>
+        <p class="text-2xl md:text-3xl font-bold text-sky-600">12,000+</p >
+        <p class="text-xs text-slate-500 mt-1">Happy Smiles Treated</p >
+      </div>
+      <div>
+        <p class="text-2xl md:text-3xl font-bold text-sky-600">0% APR</p >
+        <p class="text-xs text-slate-500 mt-1">Monthly Payment Plans</p >
+      </div>
+      <div>
+        <p class="text-2xl md:text-3xl font-bold text-sky-600">Same Day</p >
+        <p class="text-xs text-slate-500 mt-1">Emergency Appointments</p >
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务与透明价目 -->
+  <section id="services" class="py-20">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="max-w-2xl mb-12">
+        <h2 class="text-3xl font-bold text-slate-900 mb-3">Services &amp; Transparent Pricing</h2>
+        <p class="text-slate-600 text-sm md:text-base">No surprise bills. Every treatment includes a clear cost estimate before we begin.</p >
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl border border-slate-200 hover:border-sky-300 transition">
+          <span class="inline-block text-xs font-semibold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-md mb-4">PREVENTIVE</span>
+          <h3 class="text-lg font-bold mb-2">Cleaning &amp; Digital Exam</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Comprehensive oral exam, gentle ultrasonic plaque removal, polish, and low-radiation digital X-rays.
+          </p >
+          <p class="text-sm font-bold text-slate-900">Starting at $99 <span class="text-xs font-normal text-slate-500">/ visit</span></p >
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 hover:border-sky-300 transition">
+          <span class="inline-block text-xs font-semibold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-md mb-4">COSMETIC</span>
+          <h3 class="text-lg font-bold mb-2">Laser Teeth Whitening</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            Brighten your smile up to 6 shades in a single 60-minute session with sensitivity-free enamel protection.
+          </p >
+          <p class="text-sm font-bold text-slate-900">Starting at $249 <span class="text-xs font-normal text-slate-500">/ session</span></p >
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 hover:border-sky-300 transition">
+          <span class="inline-block text-xs font-semibold text-sky-600 bg-sky-50 px-2.5 py-1 rounded-md mb-4">RESTORATIVE</span>
+          <h3 class="text-lg font-bold mb-2">Clear Aligners &amp; Implants</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-5">
+            3D digital scanning for custom Invisalign trays and natural-looking titanium dental implants.
+          </p >
+          <p class="text-sm font-bold text-slate-900">From $149 <span class="text-xs font-normal text-slate-500">/ month</span></p >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 患者评价 -->
+  <section id="reviews" class="bg-slate-50 py-20 border-t border-slate-100">
+    <div class="max-w-6xl mx-auto px-5">
+      <h2 class="text-3xl font-bold text-slate-900 mb-12 text-center">Trusted by Local Patients</h2>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            "Best dental visit I've ever had. Dr. Lin explained every step on screen and the cleaning was completely painless."
+          </p >
+          <p class="text-xs font-bold text-slate-900">Michael R. · Verified Patient</p >
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            "Cracked a tooth on Friday morning and they saw me within 2 hours. Transparent pricing with zero hidden fees."
+          </p >
+          <p class="text-xs font-bold text-slate-900">Jessica T. · Verified Patient</p >
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-slate-200">
+          <div class="text-amber-400 text-sm mb-3">★★★★★</div>
+          <p class="text-sm text-slate-600 leading-relaxed mb-4">
+            "Clean, bright clinic and super friendly front desk. Booking online took less than a minute."
+          </p >
+          <p class="text-xs font-bold text-slate-900">David K. · Verified Patient</p >
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 在线预约区 -->
+  <section id="book" class="py-20">
+    <div class="max-w-5xl mx-auto px-5 grid md:grid-cols-2 gap-10 items-start">
+      <div>
+        <h2 class="text-3xl font-bold text-slate-900 mb-3">Book Your Visit in 60 Seconds</h2>
+        <p class="text-slate-600 text-sm leading-relaxed mb-8">
+          Choose your preferred service and date. Our front desk will confirm your exact slot by phone or email within 1 hour.
+        </p >
+
+        <div class="space-y-4 text-sm text-slate-700">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Clinic Location</p >
+            <p class="text-slate-600 mt-1">420 Congress Ave, Suite 210, Austin, TX 78701</p >
+            <p class="text-xs text-sky-600 mt-1">Free 2-hour patient parking in rear garage</p >
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900">Opening Hours</p >
+            <p class="text-slate-600 mt-1">Monday – Friday: 8:00 AM – 6:00 PM</p >
+            <p class="text-slate-600">Saturday: 9:00 AM – 3:00 PM · Sunday: Closed</p >
+          </div>
+        </div>
+      </div>
+
+      <form id="bookingForm" class="p-6 md:p-8 rounded-2xl border border-slate-200 bg-white shadow-sm space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
+          <input type="text" required placeholder="Emma Carter"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Phone or Email</label>
+          <input type="text" required placeholder="(512) 555-0148"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Service Needed</label>
+          <select class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-sky-600">
+            <option>New Patient Cleaning &amp; Exam ($99)</option>
+            <option>Teeth Whitening ($249)</option>
+            <option>Clear Aligners Consultation</option>
+            <option>Same-Day Emergency Care</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Preferred Date</label>
+          <input type="date" required
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-sky-600" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-semibold text-sm transition">
+          Request Appointment
+        </button>
+
+        <p id="bookingNotice" class="hidden text-center text-xs text-emerald-700 bg-emerald-50 py-2.5 px-3 rounded-lg">
+          ✓ Request received! (Portfolio demo by gufan.dev)
+        </p >
+      </form>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="border-t border-slate-200 py-8 px-5 text-center text-xs text-slate-500">
+    <p>© 2026 BrightSmile Dental Clinic (Demo Concept). Designed &amp; built by <a href="/" class="text-sky-600 font-semibold hover:underline">gufan.dev</a >.</p >
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    const bookingForm = document.getElementById('bookingForm');
+    const bookingNotice = document.getElementById('bookingNotice');
+    bookingForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      bookingNotice.classList.remove('hidden');
+      bookingForm.reset();
+    });
+  </script>
+</body>
+</html>
