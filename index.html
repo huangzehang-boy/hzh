@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>gufan — Fast, Clean Landing Pages</title>
+  <!-- 网页标签页小图标（同时消除 favicon 404 报错） -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%233b82f6%22/></svg>" />
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-950 text-slate-100 antialiased selection:bg-blue-500/30 selection:text-blue-300">
@@ -11,7 +13,6 @@
   <!-- 顶部导航栏 -->
   <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
     <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
-      <!-- 品牌名 -->
       <a href=" " class="text-lg font-bold tracking-tight flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>
         <span>gufan<span class="text-slate-400 font-normal">.dev</span></span>
@@ -108,7 +109,6 @@
       <p class="text-slate-400 mb-12">Clean layout samples built with lightweight code.</p >
 
       <div class="grid md:grid-cols-3 gap-6">
-        <!-- 项目 1 -->
         <article class="group rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden hover:border-slate-700 transition">
           <div class="h-40 bg-gradient-to-br from-blue-500/20 via-slate-900 to-slate-950 p-5 flex flex-col justify-between border-b border-slate-800">
             <span class="text-xs font-mono text-blue-400">LOCAL BUSINESS</span>
@@ -125,7 +125,6 @@
           </div>
         </article>
 
-        <!-- 项目 2 -->
         <article class="group rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden hover:border-slate-700 transition">
           <div class="h-40 bg-gradient-to-br from-cyan-500/20 via-slate-900 to-slate-950 p-5 flex flex-col justify-between border-b border-slate-800">
             <span class="text-xs font-mono text-cyan-400">SAAS PRODUCT</span>
@@ -142,7 +141,6 @@
           </div>
         </article>
 
-        <!-- 项目 3 -->
         <article class="group rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden hover:border-slate-700 transition">
           <div class="h-40 bg-gradient-to-br from-violet-500/20 via-slate-900 to-slate-950 p-5 flex flex-col justify-between border-b border-slate-800">
             <span class="text-xs font-mono text-violet-400">CREATOR PORTFOLIO</span>
@@ -162,7 +160,7 @@
     </div>
   </section>
 
-  <!-- 联系表单 Contact -->
+  <!-- 联系表单 Contact（已接入 Web3Forms） -->
   <section id="contact" class="border-t border-slate-900 bg-slate-900/30 py-20">
     <div class="max-w-xl mx-auto px-5">
       <div class="text-center mb-10">
@@ -171,29 +169,34 @@
       </div>
 
       <form id="contactForm" class="space-y-4 p-6 md:p-8 rounded-2xl border border-slate-800 bg-slate-900/70">
+        <!-- ↓↓↓ 把下面引号里的 b6d206ab-1259-4b35-968b-ceaa5b619e2e 替换成你邮箱收到的密钥（保留双引号） ↓↓↓ -->
+        <input type="hidden" name="access_key" value="b6d206ab-1259-4b35-968b-ceaa5b619e2e" />
+        <input type="hidden" name="subject" value="New Project Inquiry from gufan.dev" />
+        <input type="hidden" name="from_name" value="gufan.dev Contact Form" />
+        <!-- 防垃圾机器人隐藏陷阱 -->
+        <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
         <div>
           <label class="block text-xs font-medium text-slate-300 mb-1.5">Your Name</label>
-          <input type="text" required placeholder="Alex Morgan"
+          <input type="text" name="name" required placeholder="Alex Morgan"
             class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
-          <input type="email" required placeholder="alex@company.com"
+          <input type="email" name="email" required placeholder="alex@company.com"
             class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-300 mb-1.5">Project Details</label>
-          <textarea rows="4" required placeholder="I need a clean landing page for..."
+          <textarea name="message" rows="4" required placeholder="I need a clean landing page for..."
             class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"></textarea>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 text-slate-950 font-semibold text-sm transition">
+        <button id="submitBtn" type="submit" class="w-full py-3 rounded-xl bg-blue-500 hover:bg-blue-400 disabled:opacity-50 text-slate-950 font-semibold text-sm transition">
           Send Message
         </button>
 
-        <p id="formNotice" class="hidden text-center text-xs text-blue-400 pt-2">
-          ✓ Message received! (Demo mode — ready to connect Web3Forms)
-        </p >
+        <p id="formNotice" class="hidden text-center text-xs pt-2"></p >
       </form>
     </div>
   </section>
@@ -211,13 +214,52 @@
       mobileMenu.classList.toggle('hidden');
     });
 
-    // 表单演示提交反馈
+    // 联系表单真实发送（Web3Forms）
     const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
     const formNotice = document.getElementById('formNotice');
-    contactForm.addEventListener('submit', (e) => {
+
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      formNotice.classList.remove('hidden');
-      contactForm.reset();
+      const formData = new FormData(contactForm);
+      const data = Object.fromEntries(formData);
+
+      if (data.access_key === 'b6d206ab-1259-4b35-968b-ceaa5b619e2e' || !data.access_key.trim()) {
+        formNotice.textContent = '⚠ 请先在代码中替换你的 Web3Forms Access Key';
+        formNotice.className = 'text-center text-xs text-amber-400 pt-2';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      formNotice.classList.add('hidden');
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(data)
+        });
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          formNotice.textContent = '✓ Message sent! I will reply within 24 hours.';
+          formNotice.className = 'text-center text-xs text-blue-400 pt-2';
+          contactForm.reset();
+        } else {
+          formNotice.textContent = result.message || 'Submission failed. Please try again.';
+          formNotice.className = 'text-center text-xs text-rose-400 pt-2';
+        }
+      } catch (err) {
+        formNotice.textContent = 'Network error. Please check your connection and try again.';
+        formNotice.className = 'text-center text-xs text-rose-400 pt-2';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message';
+      }
     });
   </script>
 </body>
