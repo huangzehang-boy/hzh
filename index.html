@@ -224,7 +224,7 @@
       const formData = new FormData(contactForm);
       const data = Object.fromEntries(formData);
 
-      if (data.access_key === 'b6d206ab-1259-4b35-968b-ceaa5b619e2e' || !data.access_key.trim()) {
+      if (data.access_key === 'YOUR_ACCESS_KEY_HERE' || !data.access_key.trim()) {
         formNotice.textContent = '⚠ 请先在代码中替换你的 Web3Forms Access Key';
         formNotice.className = 'text-center text-xs text-amber-400 pt-2';
         return;
